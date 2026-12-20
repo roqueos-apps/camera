@@ -34,5 +34,7 @@
   "comumError": "错误",
   "semConta": "登录后即可保存到文件。",
   "comumClose": "关闭",
-  "imagens": "图片"
+  "imagens": "图片",
+  "retomar": "恢复相机",
+  "semPrevia": "无法启动预览。"
 }

@@ -68,3 +68,5 @@ yarn app:check
 | `paridade: #<n> (<feature>): test/<file> não tem o teste "<title>"` in RoqueOS                                       | a test cited in `paridade.json` was renamed or removed                                                  | update the citation in `paridade.json` in the same commit as the test                       |
 | `paridade: #<n> (<feature>): mudou sem "nota"`, or `perdida sem "decisao" (quem decidiu, quando, onde está escrito)` | a feature changed or was lost without the written note or decision                                      | write the note, or the decision with who decided, when and where                            |
 | `paridade: o "files" do package.json não publica o paridade.json`                                                    | `paridade.json` left `files`                                                                            | put it back in `files`                                                                      |
+
+If playback fails, stalls for 10 seconds or has no image, the app stops the tracks. Use **Resume camera** to reopen the preview.

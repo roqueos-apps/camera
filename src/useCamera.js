@@ -12,7 +12,7 @@
  *   onMounted(() => cam.start())
  *   cam.capturePhoto() -> cam.captured.value = { url, type: 'photo' }
  *
- * status: 'idle' | 'requesting' | 'streaming' | 'denied' | 'error'
+ * status: 'idle' | 'requesting' | 'streaming' | 'denied' | 'error' | 'sem-previa'
  */
 
 import { ref, computed, onUnmounted } from 'vue'
@@ -115,7 +115,11 @@ export function useCamera({ videoRef, canvasRef, aoFotografar = () => {} } = {})
     }
   }
 
+  let encerrada = false
+  let cancelarPrevia
   function stopStream() {
+    cancelarPrevia?.()
+    if (videoRef?.value) videoRef.value.srcObject = null
     if (stream) {
       stream.getTracks().forEach((t) => t.stop())
       stream = null
@@ -125,7 +129,7 @@ export function useCamera({ videoRef, canvasRef, aoFotografar = () => {} } = {})
   /**
    * (Re)start the stream with the current facingMode/resolution. Returns a
    * status string so the component can map it to a friendly i18n message.
-   * 'streaming' | 'denied' | 'error'.
+   * 'streaming' | 'denied' | 'error' | 'sem-previa'.
    */
   async function start() {
     if (status.value === 'requesting') return status.value
@@ -145,9 +149,30 @@ export function useCamera({ videoRef, canvasRef, aoFotografar = () => {} } = {})
         audio: mode.value === 'video',
       })
 
-      if (videoRef?.value) {
-        videoRef.value.srcObject = stream
-        await videoRef.value.play().catch(() => {})
+      if (encerrada) {
+        stopStream()
+        return 'idle'
+      }
+      // O acesso foi concedido, mas o navegador ainda pode bloquear a reprodução.
+      const video = videoRef.value
+      let limite
+      try {
+        video.srcObject = stream
+        const falha = new Promise((_, rejeitar) => {
+          cancelarPrevia = () => rejeitar(new Error('Prévia interrompida'))
+          limite = setTimeout(cancelarPrevia, 10000)
+        })
+        await Promise.race([video.play(), falha])
+        if (!video.videoWidth || !video.videoHeight || video.readyState < 2) {
+          throw new Error('Prévia sem imagem')
+        }
+      } catch {
+        stopStream()
+        status.value = encerrada ? 'idle' : 'sem-previa'
+        return status.value
+      } finally {
+        clearTimeout(limite)
+        cancelarPrevia = null
       }
       probeCapabilities()
       status.value = 'streaming'
@@ -296,6 +321,7 @@ export function useCamera({ videoRef, canvasRef, aoFotografar = () => {} } = {})
   }
 
   function cleanup() {
+    encerrada = true
     stopVideoRecording()
     stopStream()
     if (captured.value?.url?.startsWith('blob:')) URL.revokeObjectURL(captured.value.url)

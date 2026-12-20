@@ -46,6 +46,7 @@ beforeEach(() => {
   prepararCamera()
   // O jsdom não tem vídeo nem canvas de verdade: o quadro tem 640x360, e o canvas devolve um
   // JPEG de mentira.
+  vi.spyOn(HTMLMediaElement.prototype, 'readyState', 'get').mockReturnValue(3)
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
   vi.spyOn(HTMLVideoElement.prototype, 'videoWidth', 'get').mockReturnValue(640)
   vi.spyOn(HTMLVideoElement.prototype, 'videoHeight', 'get').mockReturnValue(360)
@@ -104,6 +105,18 @@ const aoVivo = (el) =>
   })
 
 describe('a Câmera pelo app-sdk', () => {
+  it('se o visor não reproduz, para o stream e permite retomar', async () => {
+    HTMLMediaElement.prototype.play.mockRejectedValueOnce(
+      new DOMException('play', 'NotAllowedError'),
+    )
+    const f = montar()
+    await vi.waitFor(() => expect(f.botao('Retomar câmera')).toBeTruthy())
+    expect(f.el.querySelector('.camera__disparador').disabled).toBe(true)
+    expect(f.el.querySelector('.camera__video').srcObject).toBeNull()
+    f.botao('Retomar câmera').click()
+    await aoVivo(f.el)
+    f.montagem.desmontar()
+  })
   it('o id e as capacidades são os do manifesto, e o manifesto é válido', () => {
     expect(validarManifesto(manifesto)).toEqual([])
     expect([camera.id, [...camera.capacidades]]).toEqual([manifesto.id, manifesto.capacidades])

@@ -34,5 +34,7 @@
   "comumError": "エラー",
   "semConta": "ファイルに保存するにはサインインしてください。",
   "comumClose": "閉じる",
-  "imagens": "画像"
+  "imagens": "画像",
+  "retomar": "カメラを再開",
+  "semPrevia": "プレビューを開始できませんでした。"
 }

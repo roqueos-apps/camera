@@ -34,5 +34,7 @@
   "comumError": "خطأ",
   "semConta": "سجّل الدخول للحفظ في الملفات.",
   "comumClose": "إغلاق",
-  "imagens": "الصور"
+  "imagens": "الصور",
+  "retomar": "استئناف الكاميرا",
+  "semPrevia": "تعذر بدء المعاينة."
 }

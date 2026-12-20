@@ -34,5 +34,7 @@
   "comumError": "Erreur",
   "semConta": "Connectez-vous pour enregistrer dans Fichiers.",
   "comumClose": "Fermer",
-  "imagens": "Images"
+  "imagens": "Images",
+  "retomar": "Relancer la caméra",
+  "semPrevia": "L’aperçu n’a pas démarré."
 }

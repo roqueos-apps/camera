@@ -34,5 +34,7 @@
   "comumError": "Error",
   "semConta": "Inicia sesión para guardar en Archivos.",
   "comumClose": "Cerrar",
-  "imagens": "Imágenes"
+  "imagens": "Imágenes",
+  "retomar": "Reanudar cámara",
+  "semPrevia": "La vista previa no se inició."
 }

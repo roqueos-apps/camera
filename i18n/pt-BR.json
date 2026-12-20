@@ -34,5 +34,7 @@
   "comumError": "Erro",
   "semConta": "Entre na sua conta para salvar em Arquivos.",
   "comumClose": "Fechar",
-  "imagens": "Imagens"
+  "imagens": "Imagens",
+  "retomar": "Retomar câmera",
+  "semPrevia": "A prévia não iniciou."
 }

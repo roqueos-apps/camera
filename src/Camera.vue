@@ -43,7 +43,7 @@
       >
         <!-- A imagem ao vivo (o zoom por CSS quando o aparelho não tem zoom nativo). -->
         <video
-          v-show="!capturado && cam.isStreaming.value"
+          v-show="!capturado"
           ref="videoRef"
           autoplay
           playsinline
@@ -90,7 +90,7 @@
             :acento="ACENTO"
             @click="cam.start()"
           >
-            {{ t('comumRetry') }}
+            {{ semPrevia ? t('retomar') : t('comumRetry') }}
           </RosBotao>
         </div>
 
@@ -505,8 +505,13 @@ function aoSoltarNoVisor(e) {
 }
 
 // --- o estado do visor ----------------------------------------------------------------------
+const semPrevia = computed(() => cam.status.value === 'sem-previa')
 const mostraEstado = computed(
-  () => cam.isLoading.value || cam.permissionDenied.value || cam.status.value === 'error',
+  () =>
+    cam.isLoading.value ||
+    cam.permissionDenied.value ||
+    cam.status.value === 'error' ||
+    semPrevia.value,
 )
 const iconeDoEstado = computed(() => {
   if (cam.isLoading.value) return 'photo_camera'
@@ -520,6 +525,7 @@ const tituloDoEstado = computed(() => {
 })
 const subtituloDoEstado = computed(() => {
   if (cam.isLoading.value) return ''
+  if (semPrevia.value) return t('semPrevia')
   return cam.permissionDenied.value ? '' : t('errorStarting')
 })
 

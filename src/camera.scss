@@ -104,7 +104,7 @@
     letter-spacing: 0.2px;
 
     .rui-icone {
-      color: var(--camera-acento);
+      color: rgb(var(--ros-app-accent-text-rgb, 16, 185, 129));
     }
   }
 
@@ -152,11 +152,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     padding: 24px;
     text-align: center;
-    background: var(--camera-fundo);
+    overflow-y: auto;
+    justify-content: safe center;
+    background: rgb(var(--ros-surface-0-rgb, 30, 30, 30));
   }
 
   &__ajuda {
@@ -229,18 +230,24 @@
     animation: camera-foco 0.9s ease-out;
   }
 
+  // No visor a imagem muda a cada quadro. O texto fica sobre uma base própria nos dois modos.
+  &__selo-zoom,
+  &__gravando,
+  &__contagem {
+    background: rgba(var(--ros-scrim-rgb, 0, 0, 0), 0.68);
+    color: rgb(var(--ros-white-rgb, 255, 255, 255));
+  }
+
   &__selo-zoom {
     position: absolute;
     top: 14px;
     left: 14px;
     padding: 3px 10px;
     border-radius: 14px;
-    background: rgba(var(--ros-scrim-rgb, 0, 0, 0), 0.5);
     backdrop-filter: var(--camera-desfoque);
     -webkit-backdrop-filter: var(--camera-desfoque);
     font-size: 12px;
     font-weight: 700;
-    color: var(--camera-acento);
   }
 
   &__contagem {
@@ -250,7 +257,8 @@
     transform: translate(-50%, -50%);
     font-size: 120px;
     font-weight: 800;
-    color: var(--ros-text-100, #fff);
+    border-radius: 20px;
+    padding: 0 14px;
     text-shadow: 0 4px 24px rgba(var(--ros-shadow-rgb, 0, 0, 0), 0.6);
     animation: camera-pulso 1s ease-in-out infinite;
   }
@@ -258,7 +266,7 @@
   &__flash {
     position: absolute;
     inset: 0;
-    background: rgb(var(--ros-fill-rgb, 255, 255, 255));
+    background: rgb(var(--ros-white-rgb, 255, 255, 255));
     animation: camera-flash 0.15s ease-out;
   }
 
@@ -272,7 +280,6 @@
     gap: 8px;
     padding: 6px 14px;
     border-radius: 20px;
-    background: rgba(var(--ros-scrim-rgb, 0, 0, 0), 0.55);
     backdrop-filter: var(--camera-desfoque);
     -webkit-backdrop-filter: var(--camera-desfoque);
     font-size: 13px;
@@ -299,7 +306,7 @@
   &__faixa {
     flex: 1;
     min-width: 0;
-    accent-color: var(--camera-acento);
+    accent-color: rgb(var(--ros-app-accent-text-rgb, 16, 185, 129));
     cursor: pointer;
   }
 
@@ -349,7 +356,7 @@
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    border: 4px solid rgb(var(--ros-white-rgb, 255, 255, 255));
+    border: 4px solid rgb(var(--ros-text-rgb, 255, 255, 255));
     background: transparent;
     cursor: pointer;
     padding: 4px;
@@ -470,13 +477,13 @@
     // de cima).
     button.camera__modo--ativo {
       background: rgba(var(--camera-acento-rgb), 0.18);
-      color: var(--camera-acento);
+      color: rgb(var(--ros-app-accent-text-rgb, 16, 185, 129));
     }
   }
 
   button:focus-visible,
   input:focus-visible {
-    outline: 2px solid var(--camera-acento);
+    outline: 2px solid rgb(var(--ros-app-accent-text-rgb, 16, 185, 129));
     outline-offset: 2px;
   }
 
@@ -537,7 +544,7 @@
     button.camera__opcao--ativa {
       background: rgba(var(--camera-acento-rgb), 0.18);
       border-color: rgba(var(--camera-acento-rgb), 0.55);
-      color: var(--camera-acento);
+      color: rgb(var(--ros-app-accent-text-rgb, 16, 185, 129));
     }
   }
 
