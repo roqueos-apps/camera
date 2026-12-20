@@ -24,7 +24,13 @@ function withCamera(setupVideo, setupCanvas, opcoes = {}) {
 }
 
 function makeVideoEl() {
-  return { videoWidth: 640, videoHeight: 360, srcObject: null, play: vi.fn(async () => {}) }
+  return {
+    readyState: 3,
+    videoWidth: 640,
+    videoHeight: 360,
+    srcObject: null,
+    play: vi.fn(async () => {}),
+  }
 }
 function makeCanvasEl(ctx) {
   return {
@@ -68,6 +74,28 @@ describe('useCamera', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     vi.useRealTimers()
+  })
+
+  it('encerra as trilhas se a prévia fica bloqueada ou sem imagem', async () => {
+    vi.useFakeTimers()
+    const video = makeVideoEl()
+    video.play.mockImplementationOnce(() => new Promise(() => {}))
+    const { api } = withCamera(video)
+    const inicio = api.start()
+    await vi.advanceTimersByTimeAsync(10000)
+    expect(await inicio).toBe('sem-previa')
+    expect(trackStop).toHaveBeenCalledTimes(1)
+    video.readyState = 1
+    expect(await api.start()).toBe('sem-previa')
+    expect(trackStop).toHaveBeenCalledTimes(2)
+  })
+
+  it('encerra o acesso concedido depois de fechar a janela', async () => {
+    const { api, wrapper } = withCamera(makeVideoEl())
+    const inicio = api.start()
+    wrapper.unmount()
+    expect(await inicio).toBe('idle')
+    expect(trackStop).toHaveBeenCalledOnce()
   })
 
   it('starts the stream, probes capabilities and detects multiple cameras', async () => {

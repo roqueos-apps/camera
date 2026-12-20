@@ -5,6 +5,14 @@ usa [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [0.1.5] - 2026-12-20
+
+### Corrigido
+
+- A prévia continua visível durante o início da câmera. Se a reprodução falhar ou não
+  começar em dez segundos, a Câmera libera as trilhas e oferece retomar a prévia.
+- Os controles e avisos acompanham o tema claro e o escuro sem alterar a imagem ao vivo.
+
 ## [0.1.4] - 2026-11-28
 
 ### Mudado

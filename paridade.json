@@ -235,8 +235,11 @@
     {
       "o_que": "Ver o que houve quando a câmera está ocupada, não existe ou o navegador não dá acesso a ela",
       "estado": "mudou",
-      "testes": ["test/app.spec.js › câmera indisponível por outro motivo também diz o que houve"],
-      "nota": "Antes o visor ficava preto e mudo: o estado de erro só aparecia quando o motor preenchia o erro, o que nunca acontecia, embora os textos existissem. Agora mostra \"Câmera indisponível\" com \"Tentar novamente\". Melhora; nada se perde.",
+      "testes": [
+        "test/app.spec.js › câmera indisponível por outro motivo também diz o que houve",
+        "test/app.spec.js › se o visor não reproduz, para o stream e permite retomar"
+      ],
+      "nota": "Antes o visor ficava preto e mudo: o estado de erro só aparecia quando o motor preenchia o erro, o que nunca acontecia, embora os textos existissem. Agora mostra \"Câmera indisponível\" com \"Tentar novamente\". Melhora; nada se perde. Na versão 0.1.5, a prévia sem imagem libera as trilhas e oferece uma nova tentativa.",
       "evidencia": "antes, dentro do RoqueOS; app src/Camera.vue:506-521."
     },
     {

@@ -34,5 +34,7 @@
   "comumError": "Fehler",
   "semConta": "Melden Sie sich an, um in Dateien zu speichern.",
   "comumClose": "Schließen",
-  "imagens": "Bilder"
+  "imagens": "Bilder",
+  "retomar": "Kamera fortsetzen",
+  "semPrevia": "Die Vorschau konnte nicht gestartet werden."
 }

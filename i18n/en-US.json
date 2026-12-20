@@ -34,5 +34,7 @@
   "comumError": "Error",
   "semConta": "Sign in to save to Files.",
   "comumClose": "Close",
-  "imagens": "Pictures"
+  "imagens": "Pictures",
+  "retomar": "Resume camera",
+  "semPrevia": "The preview didn’t start."
 }
